@@ -1,0 +1,53 @@
+# --- Configuración del Servidor ---
+# Permite que otras PCs se conecten al servidor
+server.address=0.0.0.0
+# Asegúrate de que el puerto esté bien (si usas el 8080 por defecto)
+server.port=6000
+app.cors.allowed-origins=http://localhost:5140
+app.mail.sender-name=Sistema Comercial
+
+spring.application.name=comercial
+# 1. Configuración de la conexión a PostgreSQL
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/appcomercial_db
+spring.datasource.username=postgres
+spring.datasource.password=tu_clave_aqui
+
+# 2. Configuración de Hibernate / JPA
+# ddl-auto: update adapta las tablas automáticamente si agregás atributos en Java. "Usar create-drop para borrar BD"
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+
+# 3. Consola y Debugging (Opcional, muy útil para desarrollo)
+# Muestra en la terminal de tu IDE las consultas SQL reales que genera Hibernate
+#spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+# evitar que el stacktracer de la excepcion sea devuelto
+# en el cuerpo de la respuesta:
+server.error.include-stacktrace=never
+# se podria traducir al español los nombres de estos par�metros con las siguientes propiedades:
+#spring.data.web.pageable.page-parameter=pagina
+#spring.data.web.pageable.size-parameter=tamano
+#spring.data.web.sort.sort-parameter=orden
+
+# 4. Configuración de tu cuenta de Gmail (la que envía los correos)
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=tu-email@test.com
+spring.mail.password=tu_clave_aqui
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+
+# Configuración personalizada de Seguridad para JWT
+app.security.jwt.secret=tu_clave_secreta_aqui
+app.security.jwt.expiration-ms=21600000
+
+# URL para verificar la cuenta (Backend)
+app.security.verification.url=http://192.168.x.x:5140/verify-email
+
+# URL para el frontend (Frontend)
+app.security.reset-password.url=http://localhost:3000/reset-password
+
+# Tiempos de expiración (pueden ser distintos)
+app.security.verification.expiration-minutes=15
+app.security.reset.expiration-minutes=15

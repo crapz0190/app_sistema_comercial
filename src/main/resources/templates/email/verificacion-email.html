@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        .container {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .button {
+            #background-color: #007bff;
+            color: darkblue;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>¡Bienvenido a SistemaComercial!</h2>
+    <p>Gracias por registrarte. Por favor, haz clic en el botón de abajo para activar tu cuenta:</p>
+    <p>
+        <a th:href="${urlVerificacion}" class="button">Activar mi cuenta</a>
+    </p>
+    <p>Este enlace expirará en <span th:text="${tiempoExpiracion}">15</span> minutos.</p>
+    <p>Si no te registraste en nuestra plataforma, puedes ignorar este correo.</p>
+</div>
+</body>
+</html>
